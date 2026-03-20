@@ -1,0 +1,11 @@
+C:\Users\H\source\repos\pjmantenimientoproducto\pjmantenimientoproducto\bin\Debug\pjmantenimientoproducto.exe.config
+C:\Users\H\source\repos\pjmantenimientoproducto\pjmantenimientoproducto\bin\Debug\pjmantenimientoproducto.exe
+C:\Users\H\source\repos\pjmantenimientoproducto\pjmantenimientoproducto\bin\Debug\pjmantenimientoproducto.pdb
+C:\Users\H\source\repos\pjmantenimientoproducto\pjmantenimientoproducto\obj\Debug\pjmantenimientoproducto.csproj.AssemblyReference.cache
+C:\Users\H\source\repos\pjmantenimientoproducto\pjmantenimientoproducto\obj\Debug\pjmantenimientoproducto.fproducto.resources
+C:\Users\H\source\repos\pjmantenimientoproducto\pjmantenimientoproducto\obj\Debug\pjmantenimientoproducto.Properties.Resources.resources
+C:\Users\H\source\repos\pjmantenimientoproducto\pjmantenimientoproducto\obj\Debug\pjmantenimientoproducto.csproj.GenerateResource.cache
+C:\Users\H\source\repos\pjmantenimientoproducto\pjmantenimientoproducto\obj\Debug\pjmantenimientoproducto.csproj.CoreCompileInputs.cache
+C:\Users\H\source\repos\pjmantenimientoproducto\pjmantenimientoproducto\obj\Debug\pjmantenimientoproducto.exe
+C:\Users\H\source\repos\pjmantenimientoproducto\pjmantenimientoproducto\obj\Debug\pjmantenimientoproducto.pdb
+C:\Users\H\source\repos\pjmantenimientoproducto\pjmantenimientoproducto\obj\Debug\pjmantenimientoproducto.exe.config

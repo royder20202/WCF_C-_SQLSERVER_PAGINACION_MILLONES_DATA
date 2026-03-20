@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="http://tempuri.org/" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" name="ProductoService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:65107/ProductoService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:65107/ProductoService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:65107/ProductoService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/productowcfservice" />
+      <xsd:import schemaLocation="http://localhost:65107/ProductoService.svc?xsd=xsd3" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IProductosService_GetData_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetData" />
+  </wsdl:message>
+  <wsdl:message name="IProductosService_GetData_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="IProductosService_GetDataUsingDataContract_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetDataUsingDataContract" />
+  </wsdl:message>
+  <wsdl:message name="IProductosService_GetDataUsingDataContract_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetDataUsingDataContractResponse" />
+  </wsdl:message>
+  <wsdl:message name="IProductosService_SP_ListarProducto_InputMessage">
+    <wsdl:part name="parameters" element="tns:SP_ListarProducto" />
+  </wsdl:message>
+  <wsdl:message name="IProductosService_SP_ListarProducto_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SP_ListarProductoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IProductosService_SP_BuscarProducto_InputMessage">
+    <wsdl:part name="parameters" element="tns:SP_BuscarProducto" />
+  </wsdl:message>
+  <wsdl:message name="IProductosService_SP_BuscarProducto_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SP_BuscarProductoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IProductosService_SP_INSERTARPRODUCTO_InputMessage">
+    <wsdl:part name="parameters" element="tns:SP_INSERTARPRODUCTO" />
+  </wsdl:message>
+  <wsdl:message name="IProductosService_SP_INSERTARPRODUCTO_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SP_INSERTARPRODUCTOResponse" />
+  </wsdl:message>
+  <wsdl:message name="IProductosService_SP_ACTUALIZARPRODUCTO_InputMessage">
+    <wsdl:part name="parameters" element="tns:SP_ACTUALIZARPRODUCTO" />
+  </wsdl:message>
+  <wsdl:message name="IProductosService_SP_ACTUALIZARPRODUCTO_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SP_ACTUALIZARPRODUCTOResponse" />
+  </wsdl:message>
+  <wsdl:message name="IProductosService_SP_ELIMINARPRODUCTO_InputMessage">
+    <wsdl:part name="parameters" element="tns:SP_ELIMINARPRODUCTO" />
+  </wsdl:message>
+  <wsdl:message name="IProductosService_SP_ELIMINARPRODUCTO_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SP_ELIMINARPRODUCTOResponse" />
+  </wsdl:message>
+  <wsdl:message name="IProductosService_SP_BuscarProductopaginado_InputMessage">
+    <wsdl:part name="parameters" element="tns:SP_BuscarProductopaginado" />
+  </wsdl:message>
+  <wsdl:message name="IProductosService_SP_BuscarProductopaginado_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SP_BuscarProductopaginadoResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IProductosService">
+    <wsdl:operation name="GetData">
+      <wsdl:input wsaw:Action="http://tempuri.org/IProductosService/GetData" message="tns:IProductosService_GetData_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IProductosService/GetDataResponse" message="tns:IProductosService_GetData_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDataUsingDataContract">
+      <wsdl:input wsaw:Action="http://tempuri.org/IProductosService/GetDataUsingDataContract" message="tns:IProductosService_GetDataUsingDataContract_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IProductosService/GetDataUsingDataContractResponse" message="tns:IProductosService_GetDataUsingDataContract_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SP_ListarProducto">
+      <wsdl:input wsaw:Action="http://tempuri.org/IProductosService/SP_ListarProducto" message="tns:IProductosService_SP_ListarProducto_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IProductosService/SP_ListarProductoResponse" message="tns:IProductosService_SP_ListarProducto_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SP_BuscarProducto">
+      <wsdl:input wsaw:Action="http://tempuri.org/IProductosService/SP_BuscarProducto" message="tns:IProductosService_SP_BuscarProducto_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IProductosService/SP_BuscarProductoResponse" message="tns:IProductosService_SP_BuscarProducto_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SP_INSERTARPRODUCTO">
+      <wsdl:input wsaw:Action="http://tempuri.org/IProductosService/SP_INSERTARPRODUCTO" message="tns:IProductosService_SP_INSERTARPRODUCTO_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IProductosService/SP_INSERTARPRODUCTOResponse" message="tns:IProductosService_SP_INSERTARPRODUCTO_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SP_ACTUALIZARPRODUCTO">
+      <wsdl:input wsaw:Action="http://tempuri.org/IProductosService/SP_ACTUALIZARPRODUCTO" message="tns:IProductosService_SP_ACTUALIZARPRODUCTO_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IProductosService/SP_ACTUALIZARPRODUCTOResponse" message="tns:IProductosService_SP_ACTUALIZARPRODUCTO_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SP_ELIMINARPRODUCTO">
+      <wsdl:input wsaw:Action="http://tempuri.org/IProductosService/SP_ELIMINARPRODUCTO" message="tns:IProductosService_SP_ELIMINARPRODUCTO_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IProductosService/SP_ELIMINARPRODUCTOResponse" message="tns:IProductosService_SP_ELIMINARPRODUCTO_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SP_BuscarProductopaginado">
+      <wsdl:input wsaw:Action="http://tempuri.org/IProductosService/SP_BuscarProductopaginado" message="tns:IProductosService_SP_BuscarProductopaginado_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IProductosService/SP_BuscarProductopaginadoResponse" message="tns:IProductosService_SP_BuscarProductopaginado_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IProductosService" type="tns:IProductosService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetData">
+      <soap:operation soapAction="http://tempuri.org/IProductosService/GetData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDataUsingDataContract">
+      <soap:operation soapAction="http://tempuri.org/IProductosService/GetDataUsingDataContract" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SP_ListarProducto">
+      <soap:operation soapAction="http://tempuri.org/IProductosService/SP_ListarProducto" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SP_BuscarProducto">
+      <soap:operation soapAction="http://tempuri.org/IProductosService/SP_BuscarProducto" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SP_INSERTARPRODUCTO">
+      <soap:operation soapAction="http://tempuri.org/IProductosService/SP_INSERTARPRODUCTO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SP_ACTUALIZARPRODUCTO">
+      <soap:operation soapAction="http://tempuri.org/IProductosService/SP_ACTUALIZARPRODUCTO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SP_ELIMINARPRODUCTO">
+      <soap:operation soapAction="http://tempuri.org/IProductosService/SP_ELIMINARPRODUCTO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SP_BuscarProductopaginado">
+      <soap:operation soapAction="http://tempuri.org/IProductosService/SP_BuscarProductopaginado" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ProductoService">
+    <wsdl:port name="BasicHttpBinding_IProductosService" binding="tns:BasicHttpBinding_IProductosService">
+      <soap:address location="http://localhost:65107/ProductoService.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

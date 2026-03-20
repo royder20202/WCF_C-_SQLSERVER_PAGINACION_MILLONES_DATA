@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- https://go.microsoft.com/fwlink/?LinkID=208121. -->
+<Project>
+  <PropertyGroup>
+    <_PublishTargetUrl>C:\Publicacion\ProductosService</_PublishTargetUrl>
+    <History>True|2026-03-20T17:54:21.1066546Z||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="bin/productowcfservice.dll">
+      <publishTime>03/20/2026 11:54:20</publishTime>
+    </File>
+    <File Include="bin/productowcfservice.pdb">
+      <publishTime>03/20/2026 11:54:20</publishTime>
+    </File>
+    <File Include="ProductoService.svc">
+      <publishTime>03/17/2026 20:58:15</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>03/20/2026 11:54:20</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

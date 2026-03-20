@@ -1,0 +1,7 @@
+C:\Users\H\source\repos\pjmantenimientoproducto\productowcfservice\bin\productowcfservice.dll.config
+C:\Users\H\source\repos\pjmantenimientoproducto\productowcfservice\bin\productowcfservice.dll
+C:\Users\H\source\repos\pjmantenimientoproducto\productowcfservice\bin\productowcfservice.pdb
+C:\Users\H\source\repos\pjmantenimientoproducto\productowcfservice\obj\Release\productowcfservice.csproj.AssemblyReference.cache
+C:\Users\H\source\repos\pjmantenimientoproducto\productowcfservice\obj\Release\productowcfservice.csproj.CoreCompileInputs.cache
+C:\Users\H\source\repos\pjmantenimientoproducto\productowcfservice\obj\Release\productowcfservice.dll
+C:\Users\H\source\repos\pjmantenimientoproducto\productowcfservice\obj\Release\productowcfservice.pdb
