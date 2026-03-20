@@ -1,0 +1,58 @@
+SET NOCOUNT ON;
+
+DECLARE @Total INT = 11000000;
+
+-- Catálogos base
+DECLARE @Productos TABLE (Nombre VARCHAR(100));
+INSERT INTO @Productos VALUES
+('Laptop'), ('Celular'), ('Tablet'), ('Monitor'), ('Teclado'),
+('Mouse'), ('Impresora'), ('Audífonos'), ('Smart TV'), ('Refrigeradora'),
+('Microondas'), ('Cafetera'), ('Licuadora'), ('Arroz'), ('Frijoles'),
+('Azúcar'), ('Leche'), ('Pan'), ('Huevos'), ('Queso'),
+('Shampoo'), ('Jabón'), ('Pasta Dental'), ('Perfume'), ('Desodorante'),
+('Camisa'), ('Pantalón'), ('Zapatos'), ('Chaqueta'), ('Gorra');
+
+DECLARE @Marcas TABLE (Marca VARCHAR(100));
+INSERT INTO @Marcas VALUES
+('Samsung'), ('LG'), ('Sony'), ('Dell'), ('HP'),
+('Lenovo'), ('Asus'), ('Acer'), ('Apple'), ('Xiaomi'),
+('Nike'), ('Adidas'), ('Puma'), ('Reebok'),
+('Nestlé'), ('Colgate'), ('Unilever'), ('Bimbo'), ('Coca-Cola');
+
+DECLARE @Modelos TABLE (Modelo VARCHAR(100));
+INSERT INTO @Modelos VALUES
+('Pro'), ('Max'), ('Plus'), ('Ultra'), ('Lite'),
+('2024'), ('2025'), ('X'), ('S'), ('Elite'),
+('Premium'), ('Eco'), ('Advance'), ('Smart'), ('Digital');
+
+;WITH N AS (
+    SELECT TOP (@Total)
+        ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS n
+    FROM sys.all_objects a
+    CROSS JOIN sys.all_objects b
+)
+INSERT INTO dbpractica.dbo.tbproducto WITH (TABLOCK)
+(
+    descripcion,
+    stock,
+    precio,
+    fechaven
+)
+SELECT 
+    CONCAT(
+        p.Nombre, ' ',
+        m.Marca, ' ',
+        mo.Modelo, ' ',
+        ABS(CHECKSUM(NEWID())) % 9999
+    ) AS descripcion,
+
+    ABS(CHECKSUM(NEWID())) % 200 AS stock,
+
+    CAST( (ABS(CHECKSUM(NEWID())) % 50000) / 100.0 AS DECIMAL(10,2)) AS precio,
+
+    DATEADD(DAY, ABS(CHECKSUM(NEWID())) % 365, GETDATE()) AS fechaven
+
+FROM N
+CROSS APPLY (SELECT TOP 1 Nombre FROM @Productos ORDER BY NEWID()) p
+CROSS APPLY (SELECT TOP 1 Marca FROM @Marcas ORDER BY NEWID()) m
+CROSS APPLY (SELECT TOP 1 Modelo FROM @Modelos ORDER BY NEWID()) mo;

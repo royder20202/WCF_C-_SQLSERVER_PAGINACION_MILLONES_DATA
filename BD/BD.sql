@@ -1,0 +1,194 @@
+USE [master]
+GO
+/****** Object:  Database [dbpractica]    Script Date: 20/03/2026 15:45:17 ******/
+CREATE DATABASE [dbpractica]
+ CONTAINMENT = NONE
+ ON  PRIMARY 
+( NAME = N'dbpractica', FILENAME = N'C:\Users\H\dbpractica.mdf' , SIZE = 1384448KB , MAXSIZE = UNLIMITED, FILEGROWTH = 65536KB )
+ LOG ON 
+( NAME = N'dbpractica_log', FILENAME = N'C:\Users\H\dbpractica_log.ldf' , SIZE = 2564096KB , MAXSIZE = 2048GB , FILEGROWTH = 65536KB )
+ WITH CATALOG_COLLATION = DATABASE_DEFAULT
+GO
+ALTER DATABASE [dbpractica] SET COMPATIBILITY_LEVEL = 150
+GO
+IF (1 = FULLTEXTSERVICEPROPERTY('IsFullTextInstalled'))
+begin
+EXEC [dbpractica].[dbo].[sp_fulltext_database] @action = 'enable'
+end
+GO
+ALTER DATABASE [dbpractica] SET ANSI_NULL_DEFAULT OFF 
+GO
+ALTER DATABASE [dbpractica] SET ANSI_NULLS OFF 
+GO
+ALTER DATABASE [dbpractica] SET ANSI_PADDING OFF 
+GO
+ALTER DATABASE [dbpractica] SET ANSI_WARNINGS OFF 
+GO
+ALTER DATABASE [dbpractica] SET ARITHABORT OFF 
+GO
+ALTER DATABASE [dbpractica] SET AUTO_CLOSE ON 
+GO
+ALTER DATABASE [dbpractica] SET AUTO_SHRINK OFF 
+GO
+ALTER DATABASE [dbpractica] SET AUTO_UPDATE_STATISTICS ON 
+GO
+ALTER DATABASE [dbpractica] SET CURSOR_CLOSE_ON_COMMIT OFF 
+GO
+ALTER DATABASE [dbpractica] SET CURSOR_DEFAULT  GLOBAL 
+GO
+ALTER DATABASE [dbpractica] SET CONCAT_NULL_YIELDS_NULL OFF 
+GO
+ALTER DATABASE [dbpractica] SET NUMERIC_ROUNDABORT OFF 
+GO
+ALTER DATABASE [dbpractica] SET QUOTED_IDENTIFIER OFF 
+GO
+ALTER DATABASE [dbpractica] SET RECURSIVE_TRIGGERS OFF 
+GO
+ALTER DATABASE [dbpractica] SET  ENABLE_BROKER 
+GO
+ALTER DATABASE [dbpractica] SET AUTO_UPDATE_STATISTICS_ASYNC OFF 
+GO
+ALTER DATABASE [dbpractica] SET DATE_CORRELATION_OPTIMIZATION OFF 
+GO
+ALTER DATABASE [dbpractica] SET TRUSTWORTHY OFF 
+GO
+ALTER DATABASE [dbpractica] SET ALLOW_SNAPSHOT_ISOLATION OFF 
+GO
+ALTER DATABASE [dbpractica] SET PARAMETERIZATION SIMPLE 
+GO
+ALTER DATABASE [dbpractica] SET READ_COMMITTED_SNAPSHOT OFF 
+GO
+ALTER DATABASE [dbpractica] SET HONOR_BROKER_PRIORITY OFF 
+GO
+ALTER DATABASE [dbpractica] SET RECOVERY SIMPLE 
+GO
+ALTER DATABASE [dbpractica] SET  MULTI_USER 
+GO
+ALTER DATABASE [dbpractica] SET PAGE_VERIFY CHECKSUM  
+GO
+ALTER DATABASE [dbpractica] SET DB_CHAINING OFF 
+GO
+ALTER DATABASE [dbpractica] SET FILESTREAM( NON_TRANSACTED_ACCESS = OFF ) 
+GO
+ALTER DATABASE [dbpractica] SET TARGET_RECOVERY_TIME = 60 SECONDS 
+GO
+ALTER DATABASE [dbpractica] SET DELAYED_DURABILITY = DISABLED 
+GO
+ALTER DATABASE [dbpractica] SET ACCELERATED_DATABASE_RECOVERY = OFF  
+GO
+ALTER DATABASE [dbpractica] SET QUERY_STORE = OFF
+GO
+USE [dbpractica]
+GO
+/****** Object:  Table [dbo].[tbproducto]    Script Date: 20/03/2026 15:45:17 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE [dbo].[tbproducto](
+	[id] [int] IDENTITY(1,1) NOT NULL,
+	[descripcion] [varchar](50) NOT NULL,
+	[stock] [int] NULL,
+	[precio] [decimal](18, 5) NULL,
+	[fechaven] [date] NULL,
+PRIMARY KEY CLUSTERED 
+(
+	[id] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+SET ANSI_PADDING ON
+GO
+/****** Object:  Index [IX_tbproducto_descripcion]    Script Date: 20/03/2026 15:45:17 ******/
+CREATE NONCLUSTERED INDEX [IX_tbproducto_descripcion] ON [dbo].[tbproducto]
+(
+	[descripcion] ASC
+)
+INCLUDE([stock],[precio],[fechaven]) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+/****** Object:  StoredProcedure [dbo].[SP_ACTUALIZARPRODUCTO]    Script Date: 20/03/2026 15:45:17 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE PROC [dbo].[SP_ACTUALIZARPRODUCTO](@ID INT, @DES VARCHAR(50), @STK INT, @PRE DECIMAL(18,5), @FV DATE)
+AS
+	UPDATE tbproducto SET descripcion = @DES, stock = @STK, precio=@PRE, fechaven=@FV where id = @ID 
+GO
+/****** Object:  StoredProcedure [dbo].[SP_BUSCARPRODUCTO_NOMBRE]    Script Date: 20/03/2026 15:45:17 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE PROC [dbo].[SP_BUSCARPRODUCTO_NOMBRE] (@DESCRIPCION VARCHAR(50))
+AS
+	SELECT id, descripcion, stock, precio, fechaven from tbproducto where descripcion LIKE @DESCRIPCION + '%'
+GO
+/****** Object:  StoredProcedure [dbo].[SP_ELIMINARPRODUCTO]    Script Date: 20/03/2026 15:45:17 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE PROC [dbo].[SP_ELIMINARPRODUCTO](@ID INT)
+AS
+	DELETE FROM tbproducto WHERE id=@ID 
+GO
+/****** Object:  StoredProcedure [dbo].[SP_INSERTARPRODUCTO]    Script Date: 20/03/2026 15:45:17 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE PROC [dbo].[SP_INSERTARPRODUCTO](@DES VARCHAR(50), @STK INT, @PRE DECIMAL(18,5), @FV DATE)
+AS 
+	INSERT INTO tbproducto (descripcion, stock, precio, fechaven ) VALUES (@DES, @STK, @PRE, @FV)
+GO
+/****** Object:  StoredProcedure [dbo].[SP_LISTARPRODUCTO]    Script Date: 20/03/2026 15:45:17 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE PROC [dbo].[SP_LISTARPRODUCTO]
+AS
+	SELECT id, descripcion, stock, precio, fechaven  FROM tbproducto 
+GO
+/****** Object:  StoredProcedure [dbo].[SP_LISTARPRODUCTO_PAGINADO]    Script Date: 20/03/2026 15:45:17 ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE PROCEDURE [dbo].[SP_LISTARPRODUCTO_PAGINADO]
+    @Pagina INT,
+    @Cantidad INT,
+     @Descripcion NVARCHAR(50) = NULL
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Total de registros filtrados
+    SELECT COUNT(*) AS TotalRegistros
+    FROM tbproducto
+    WHERE (@Descripcion IS NULL OR descripcion LIKE '' + @Descripcion + '%');
+
+    -- Datos paginados
+     SELECT 
+        id,
+        descripcion,
+        stock,
+        precio,
+        fechaven
+    FROM tbproducto
+    WHERE (@Descripcion IS NULL OR descripcion LIKE '' + @Descripcion + '%')
+    ORDER BY id
+    OFFSET (@Pagina - 1) * @Cantidad ROWS
+    FETCH NEXT @Cantidad ROWS ONLY;
+END
+GO
+USE [master]
+GO
+ALTER DATABASE [dbpractica] SET  READ_WRITE 
+GO
